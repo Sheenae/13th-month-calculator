@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎄 Philippine 13th Month Pay Calculator</title>
+<meta name="description" content="Estimate your Philippine 13th month pay, tax deductions, and take-home amount — a free, festive payroll calculator." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          christmas: { red: "#C41E3A", DEFAULT: "#C41E3A" },
+          emerald: {
+            50: "#eaf5ef", 100: "#c9e5d6", 200: "#9fd0b8", 300: "#6fb996",
+            400: "#3f9f74", 500: "#1f8158", 600: "#166a48", 700: "#125638",
+            800: "#0F5132", 900: "#0a3a24", 950: "#0B1F17",
+          },
+          gold: { DEFAULT: "#D4AF37", light: "#E8CC6A", dark: "#A9871F" },
+          snow: { 50: "#FFFDF9", 100: "#FBF7EE", 200: "#F3ECDA" },
+        },
+        fontFamily: {
+          display: ['"Fraunces"', "ui-serif", "Georgia", "serif"],
+          sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+          mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+        },
+        boxShadow: {
+          soft: "0 10px 30px -12px rgba(15, 81, 50, 0.25)",
+          gold: "0 0 0 1px rgba(212,175,55,0.35), 0 8px 24px -8px rgba(212,175,55,0.35)",
+        },
+        borderRadius: { '2xl': '1.25rem', '3xl': '1.75rem' },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body class="bg-snow-50 text-emerald-950 dark:bg-emerald-950 dark:text-snow-100 antialiased transition-colors duration-300">
+
+<a href="#calculator" class="skip-link">Skip to calculator</a>
+
+<!-- ============ NAVBAR ============ -->
+<header class="no-print sticky top-0 z-50 border-b border-gold/20 bg-snow-50/90 dark:bg-emerald-950/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Main navigation">
+    <a href="#top" class="flex items-center gap-2 font-display text-lg font-semibold">
+      <span aria-hidden="true">🎄</span>
+      <span>13th Month PH</span>
+    </a>
+    <div class="hidden items-center gap-6 text-sm font-medium md:flex">
+      <a href="#calculator" class="hover:text-christmas dark:hover:text-gold-light transition-colors">Calculator</a>
+      <a href="#breakdown" class="hover:text-christmas dark:hover:text-gold-light transition-colors">Tax Breakdown</a>
+      <a href="#info" class="hover:text-christmas dark:hover:text-gold-light transition-colors">Guide &amp; FAQ</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button"
+        class="has-tooltip relative rounded-full border border-gold/30 p-2 hover:bg-gold/10 transition-colors"
+        aria-label="Toggle dark mode">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span class="tooltip-bubble rounded-md bg-emerald-900 px-2 py-1 text-xs text-snow-50 shadow-lg">Toggle theme</span>
+      </button>
+      <a href="#calculator"
+         class="rounded-full bg-christmas px-4 py-2 text-sm font-semibold text-snow-50 shadow-soft hover:bg-christmas/90 transition-colors">
+        Calculate Now
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="no-print relative overflow-hidden border-b border-gold/15">
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="lights-strand pt-3" aria-hidden="true">
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:py-24">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold tracking-wide text-gold-dark dark:text-gold-light">
+        🎁 DOLE-aligned formula &middot; Updated for TRAIN Law
+      </span>
+      <h1 class="mt-5 font-display text-4xl font-bold leading-tight sm:text-5xl">
+        🎄 Philippine 13th Month Pay Calculator
+      </h1>
+      <p class="mt-4 max-w-xl text-lg text-emerald-800 dark:text-snow-200">
+        Quickly estimate your 13th month pay, deductions, and take-home amount —
+        wrapped in a little holiday cheer.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#calculator"
+           class="rounded-full bg-emerald-800 px-6 py-3 font-semibold text-snow-50 shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-emerald-700">
+          Calculate Now
+        </a>
+        <a href="#info"
+           class="rounded-full border border-emerald-800/30 px-6 py-3 font-semibold text-emerald-900 transition-colors hover:bg-emerald-800/5 dark:border-snow-200/30 dark:text-snow-100 dark:hover:bg-snow-100/10">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Illustration: stylized payroll gift receipt -->
+    <div class="relative mx-auto w-full max-w-sm" aria-hidden="true">
+      <div class="ticket-edge-top"></div>
+      <div class="glass-card rounded-b-none rounded-t-2xl px-6 pb-6 pt-4 shadow-gold">
+        <div class="flex items-center justify-between text-xs uppercase tracking-widest text-emerald-700 dark:text-gold-light">
+          <span>Payroll Ticket</span>
+          <span>🎅</span>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="wax-seal flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-display text-lg font-bold text-snow-50">13</div>
+          <div>
+            <p class="text-sm text-emerald-700 dark:text-snow-300">Estimated Gross</p>
+            <p class="font-mono-data text-2xl font-semibold">₱45,833.00</p>
+          </div>
+        </div>
+        <div class="candy-divider my-4"></div>
+        <ul class="space-y-1.5 text-sm text-emerald-800 dark:text-snow-200">
+          <li class="flex justify-between"><span>Non-taxable</span><span class="font-mono-data">₱45,833.00</span></li>
+          <li class="flex justify-between"><span>Estimated tax</span><span class="font-mono-data">₱0.00</span></li>
+          <li class="flex justify-between font-semibold"><span>Take-home</span><span class="font-mono-data">₱45,833.00</span></li>
+        </ul>
+      </div>
+      <div class="ticket-edge-bottom"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<main>
+<section id="calculator" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
+  <div class="mb-8 max-w-2xl no-print">
+    <h2 class="font-display text-3xl font-bold">Your Details</h2>
+    <p class="mt-2 text-emerald-700 dark:text-snow-300">
+      Fill in your salary details below. Every field updates your estimate live.
+    </p>
+    <div class="progress-track mt-5" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-5">
+    <!-- Inputs -->
+    <form id="calculator-form" class="no-print glass-card lg:col-span-3 rounded-3xl p-6 shadow-soft sm:p-8" novalidate>
+      <div class="grid gap-6 sm:grid-cols-2">
+
+        <div class="sm:col-span-2">
+          <label for="monthlyBasicSalary" class="mb-1.5 block text-sm font-semibold">
+            Monthly Basic Salary <span class="text-christmas">*</span>
+          </label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-gold-light">₱</span>
+            <input type="number" min="0" step="0.01" required id="monthlyBasicSalary" name="monthlyBasicSalary"
+              placeholder="25,000.00"
+              class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 pl-8 pr-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+          </div>
+          <p class="mt-1 text-xs text-emerald-600 dark:text-snow-400">Basic pay only — exclude overtime, allowances, and bonuses.</p>
+        </div>
+
+        <div>
+          <label for="startDate" class="mb-1.5 block text-sm font-semibold">Employment Start Date</label>
+          <input type="date" id="startDate" name="startDate"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="endDate" class="mb-1.5 block text-sm font-semibold">Employment End Date <span class="text-emerald-500 text-xs font-normal">(optional)</span></label>
+          <input type="date" id="endDate" name="endDate"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="monthsWorkedOverride" class="mb-1.5 flex items-center gap-1.5 text-sm font-semibold">
+            Months Worked
+            <span class="has-tooltip">
+              <span class="cursor-help text-emerald-500" tabindex="0" aria-label="Overrides the auto-calculated months from your dates">ⓘ</span>
+              <span class="tooltip-bubble rounded-md bg-emerald-900 px-2 py-1 text-xs text-snow-50 shadow-lg">Overrides dates above, if set</span>
+            </span>
+          </label>
+          <input type="number" min="0" max="12" step="1" id="monthsWorkedOverride" name="monthsWorkedOverride"
+            placeholder="Auto from dates"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="employmentType" class="mb-1.5 block text-sm font-semibold">Employment Type</label>
+          <select id="employmentType" name="employmentType"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40">
+            <option value="regular">Regular</option>
+            <option value="probationary">Probationary</option>
+            <option value="contractual">Contractual</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="taxStatus" class="mb-1.5 block text-sm font-semibold">Tax Status</label>
+          <select id="taxStatus" name="taxStatus"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40">
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="head">Head of Household</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="bonus" class="mb-1.5 block text-sm font-semibold">Bonus <span class="text-emerald-500 text-xs font-normal">(optional)</span></label>
+          <input type="number" min="0" step="0.01" id="bonus" name="bonus" placeholder="0.00"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="allowances" class="mb-1.5 block text-sm font-semibold">Allowances <span class="text-emerald-500 text-xs font-normal">(optional)</span></label>
+          <input type="number" min="0" step="0.01" id="allowances" name="allowances" placeholder="0.00"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="otherTaxableIncome" class="mb-1.5 block text-sm font-semibold">Other Taxable Income</label>
+          <input type="number" min="0" step="0.01" id="otherTaxableIncome" name="otherTaxableIncome" placeholder="0.00"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div>
+          <label for="otherNonTaxableIncome" class="mb-1.5 block text-sm font-semibold">Other Non-Taxable Income</label>
+          <input type="number" min="0" step="0.01" id="otherNonTaxableIncome" name="otherNonTaxableIncome" placeholder="0.00"
+            class="w-full rounded-xl border border-emerald-800/20 bg-white/80 py-2.5 px-3 font-mono-data focus:border-gold focus:ring-2 focus:ring-gold/40 dark:border-snow-100/20 dark:bg-emerald-900/40" />
+        </div>
+
+        <div class="sm:col-span-2 space-y-3 rounded-2xl border border-gold/20 bg-gold/5 p-4">
+          <label class="flex cursor-pointer items-center justify-between gap-3">
+            <span class="text-sm font-medium">☑ Compute Tax Deduction</span>
+            <input type="checkbox" id="computeTax" name="computeTax" checked class="h-5 w-5 accent-christmas" />
+          </label>
+          <label class="flex cursor-pointer items-center justify-between gap-3">
+            <span class="text-sm font-medium">Include Government Contributions?</span>
+            <input type="checkbox" id="includeGovernmentContributions" name="includeGovernmentContributions" class="h-5 w-5 accent-emerald-700" />
+          </label>
+          <label class="flex cursor-pointer items-center justify-between gap-3">
+            <span class="text-sm font-medium">Receive Separation Pay?</span>
+            <input type="checkbox" id="receiveSeparationPay" name="receiveSeparationPay" class="h-5 w-5 accent-emerald-700" />
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <button type="submit"
+          class="rounded-full bg-christmas px-6 py-3 font-semibold text-snow-50 shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-christmas/90">
+          🎁 Calculate My 13th Month Pay
+        </button>
+        <button type="button" id="example-btn"
+          class="rounded-full border border-emerald-800/30 px-5 py-3 text-sm font-semibold transition-colors hover:bg-emerald-800/5 dark:border-snow-100/30 dark:hover:bg-snow-100/10">
+          Try an Example
+        </button>
+        <button type="button" id="reset-btn"
+          class="rounded-full border border-emerald-800/30 px-5 py-3 text-sm font-semibold transition-colors hover:bg-emerald-800/5 dark:border-snow-100/30 dark:hover:bg-snow-100/10">
+          Reset
+        </button>
+      </div>
+    </form>
+
+    <!-- Results (payslip ticket) -->
+    <div class="lg:col-span-2">
+      <div id="print-area" class="sticky top-20">
+        <div class="ticket-edge-top" aria-hidden="true"></div>
+        <div class="glass-card rounded-b-none rounded-t-2xl px-6 py-6 shadow-gold sm:px-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold">Your Estimate</h3>
+            <span class="wax-seal flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-bold text-snow-50">13</span>
+          </div>
+
+          <dl class="mt-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <dt class="text-sm text-emerald-700 dark:text-snow-300">Gross 13th Month Pay</dt>
+              <dd id="result-gross" data-raw-value="0" class="tabular-count font-mono-data text-lg font-bold">₱0.00</dd>
+            </div>
+            <div class="candy-divider"></div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm text-emerald-700 dark:text-snow-300">Non-taxable Amount</dt>
+              <dd id="result-nontaxable" data-raw-value="0" class="tabular-count font-mono-data">₱0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm text-emerald-700 dark:text-snow-300">Taxable Amount</dt>
+              <dd id="result-taxable" data-raw-value="0" class="tabular-count font-mono-data">₱0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm text-emerald-700 dark:text-snow-300">Estimated Tax Deduction</dt>
+              <dd id="result-tax" data-raw-value="0" class="tabular-count font-mono-data text-christmas">₱0.00</dd>
+            </div>
+            <div class="ticket-perforation pt-3">
+              <div class="flex items-center justify-between">
+                <dt class="font-semibold">Net Take-home Pay</dt>
+                <dd id="result-net" data-raw-value="0" class="tabular-count font-mono-data text-xl font-extrabold text-emerald-700 dark:text-gold-light">₱0.00</dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 text-xs text-emerald-700 dark:text-snow-300">
+            <div class="rounded-lg bg-white/60 p-2 dark:bg-emerald-900/40">
+              <p class="font-semibold">Months Counted</p>
+              <p id="result-months" class="font-mono-data text-sm">0</p>
+            </div>
+            <div class="rounded-lg bg-white/60 p-2 dark:bg-emerald-900/40">
+              <p class="font-semibold">Total Basic Salary Earned</p>
+              <p id="result-total-basic" class="font-mono-data text-sm">₱0.00</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-emerald-600 dark:text-snow-400">
+            Tax figures are estimates based on current Philippine regulations and may vary
+            depending on your individual circumstances and your employer's payroll processing.
+          </p>
+        </div>
+        <div class="ticket-edge-bottom" aria-hidden="true"></div>
+
+        <!-- Bonus feature toolbar -->
+        <div class="no-print mt-4 flex flex-wrap gap-2">
+          <button id="export-pdf-btn" type="button" class="has-tooltip flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-white/70 px-3 py-2 text-xs font-semibold hover:bg-emerald-800/5 dark:border-snow-100/20 dark:bg-emerald-900/40 dark:hover:bg-snow-100/10">
+            📄 Export PDF
+          </button>
+          <button id="print-btn" type="button" class="flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-white/70 px-3 py-2 text-xs font-semibold hover:bg-emerald-800/5 dark:border-snow-100/20 dark:bg-emerald-900/40 dark:hover:bg-snow-100/10">
+            🖨️ Print
+          </button>
+          <button id="copy-btn" type="button" class="flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-white/70 px-3 py-2 text-xs font-semibold hover:bg-emerald-800/5 dark:border-snow-100/20 dark:bg-emerald-900/40 dark:hover:bg-snow-100/10">
+            📋 Copy Results
+          </button>
+          <button id="share-btn" type="button" class="flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-white/70 px-3 py-2 text-xs font-semibold hover:bg-emerald-800/5 dark:border-snow-100/20 dark:bg-emerald-900/40 dark:hover:bg-snow-100/10">
+            🔗 Share Link
+          </button>
+          <button id="save-btn" type="button" class="flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-white/70 px-3 py-2 text-xs font-semibold hover:bg-emerald-800/5 dark:border-snow-100/20 dark:bg-emerald-900/40 dark:hover:bg-snow-100/10">
+            💾 Save
+          </button>
+          <button id="view-saved-btn" type="button" class="flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-2 text-xs font-semibold hover:bg-gold/20">
+            🗂️ Saved (<span id="saved-count">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAX BREAKDOWN TABLE ============ -->
+<section id="breakdown" class="no-print mx-auto max-w-5xl px-4 py-16 sm:px-6">
+  <h2 class="font-display text-3xl font-bold">Tax Breakdown</h2>
+  <p class="mt-2 text-emerald-700 dark:text-snow-300">A transparent, line-by-line walkthrough of how your estimate was computed.</p>
+
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-gold/20 shadow-soft">
+    <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+      <thead>
+        <tr class="bg-emerald-800 text-snow-50">
+          <th scope="col" class="px-4 py-3 font-semibold">Line Item</th>
+          <th scope="col" class="px-4 py-3 text-right font-semibold">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="breakdown-table-body" class="divide-y divide-gold/15 bg-white/70 dark:bg-emerald-900/30">
+        <!-- rows injected by JS -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ INFO / ACCORDION ============ -->
+<section id="info" class="no-print mx-auto max-w-4xl px-4 py-16 sm:px-6">
+  <h2 class="font-display text-3xl font-bold">Guide &amp; FAQ</h2>
+  <p class="mt-2 text-emerald-700 dark:text-snow-300">Everything you need to know about 13th month pay in the Philippines.</p>
+
+  <div id="accordion" class="mt-6 divide-y divide-gold/20 overflow-hidden rounded-2xl border border-gold/20 bg-white/60 dark:bg-emerald-900/30">
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          What is 13th Month Pay?
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          13th month pay is a mandatory monetary benefit equivalent to one-twelfth (1/12) of an
+          employee's total basic salary earned within a calendar year, required under Presidential
+          Decree No. 851. It must be paid on or before December 24 each year.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          Who is Eligible?
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          All rank-and-file employees who have worked for at least one month during the calendar
+          year are entitled to 13th month pay, regardless of employment status — regular,
+          probationary, or contractual. Managerial employees are generally excluded by law, though
+          many employers extend the benefit voluntarily.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          How is it Computed?
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          Total basic salary actually earned during the calendar year is divided by 12. Only basic
+          salary counts — overtime pay, night differential, holiday premiums, allowances, and
+          bonuses are excluded from the computation unless your company policy says otherwise.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          Philippine Labor Law
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          The benefit is established under Presidential Decree No. 851 and implemented through DOLE
+          guidelines. Non-compliant employers may face labor complaints; employees who resign or are
+          terminated before December are still entitled to a prorated 13th month pay.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          Frequently Asked Questions
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          <p class="mb-2"><strong>Is 13th month pay the same as a Christmas bonus?</strong> No — a
+          Christmas bonus is discretionary, while 13th month pay is a legal requirement.</p>
+          <p><strong>What if I resigned mid-year?</strong> You're entitled to a prorated amount
+          based on the basic salary you actually earned before your last day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          Tax Information
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          Under the TRAIN Law, 13th month pay and other benefits are non-taxable up to a combined
+          ₱90,000 per year. Any amount beyond that ceiling is added to your taxable income and
+          subject to withholding tax at your marginal rate.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h3>
+        <button class="accordion-trigger flex w-full items-center justify-between px-5 py-4 text-left font-semibold" aria-expanded="false">
+          Disclaimer
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </button>
+      </h3>
+      <div class="accordion-panel">
+        <div class="px-5 pb-4 text-sm text-emerald-700 dark:text-snow-300">
+          This calculator provides an estimate only and should not be considered legal or accounting
+          advice. Consult DOLE, BIR, or a licensed professional for guidance specific to your
+          situation.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="no-print border-t border-gold/20 bg-emerald-950 text-snow-100">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      <div>
+        <p class="font-display text-lg font-semibold">🎄 13th Month PH</p>
+        <p class="mt-2 text-sm text-snow-300">
+          This calculator provides an estimate only and should not be considered legal or
+          accounting advice.
+        </p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-gold-light">Official Resources</p>
+        <ul class="mt-3 space-y-2 text-sm text-snow-300">
+          <li><a class="hover:text-gold-light" href="https://www.dole.gov.ph/" target="_blank" rel="noopener noreferrer">DOLE</a></li>
+          <li><a class="hover:text-gold-light" href="https://www.bir.gov.ph/" target="_blank" rel="noopener noreferrer">BIR</a></li>
+          <li><a class="hover:text-gold-light" href="https://www.officialgazette.gov.ph/1974/05/01/presidential-decree-no-442-s-1974/" target="_blank" rel="noopener noreferrer">Labor Code Reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-gold-light">Project</p>
+        <ul class="mt-3 space-y-2 text-sm text-snow-300">
+          <li><a class="hover:text-gold-light" href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="hover:text-gold-light" href="#" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-gold-light">Navigate</p>
+        <ul class="mt-3 space-y-2 text-sm text-snow-300">
+          <li><a class="hover:text-gold-light" href="#calculator">Calculator</a></li>
+          <li><a class="hover:text-gold-light" href="#breakdown">Tax Breakdown</a></li>
+          <li><a class="hover:text-gold-light" href="#info">Guide &amp; FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-snow-100/10 pt-6 text-xs text-snow-400">
+      © <span id="footer-year"></span> 13th Month PH Calculator. Built for demonstration purposes.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SAVED CALCULATIONS MODAL ============ -->
+<div id="saved-modal" class="no-print fixed inset-0 z-[70] hidden items-center justify-center bg-emerald-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+  <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-gold">
+    <div class="flex items-center justify-between">
+      <h3 id="saved-modal-title" class="font-display text-xl font-bold">Saved Calculations</h3>
+      <button id="close-saved-modal" type="button" class="rounded-full p-1.5 hover:bg-gold/10" aria-label="Close">✕</button>
+    </div>
+    <ul id="saved-list" class="mt-4 max-h-80 space-y-2 overflow-y-auto text-sm"></ul>
+    <p id="saved-empty" class="mt-4 text-sm text-emerald-600 dark:text-snow-400">No saved calculations yet.</p>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

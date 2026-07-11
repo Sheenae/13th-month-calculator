@@ -1,0 +1,219 @@
+/* ------------------------------------------------------------------
+   13th Month Pay Calculator — custom styles
+   Tailwind (Play CDN) handles utility classes; this file covers
+   things Tailwind utilities can't: fonts, decorative motifs, the
+   perforated "payslip ticket" signature, and print rules.
+------------------------------------------------------------------- */
+
+:root {
+  --christmas-red: #c41e3a;
+  --emerald-green: #0f5132;
+  --gold: #d4af37;
+  --snow-white: #fffdf9;
+  --soft-gray: #6b7280;
+  --midnight: #0b1f17;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--snow-white);
+}
+
+.dark body {
+  background-color: var(--midnight);
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+}
+
+.font-mono-data {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  background: var(--christmas-red);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Snow canvas */
+#snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Christmas string lights */
+.lights-strand {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4%;
+}
+.light-bulb {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 45% 45%;
+  animation: bulb-glow 1.6s ease-in-out infinite;
+  box-shadow: 0 0 6px 1px currentColor;
+}
+.light-bulb:nth-child(3n) { color: var(--christmas-red); background: var(--christmas-red); animation-delay: 0s; }
+.light-bulb:nth-child(3n+1) { color: var(--gold); background: var(--gold); animation-delay: 0.4s; }
+.light-bulb:nth-child(3n+2) { color: var(--emerald-green); background: var(--emerald-green); animation-delay: 0.8s; }
+
+@keyframes bulb-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-bulb { animation: none; opacity: 0.9; }
+}
+
+/* Payslip / gift-receipt ticket signature element */
+.ticket-edge-top,
+.ticket-edge-bottom {
+  height: 14px;
+  width: 100%;
+  background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--snow-white) 7.5px);
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+}
+.dark .ticket-edge-top,
+.dark .ticket-edge-bottom {
+  background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--midnight) 7.5px);
+}
+.ticket-edge-top { transform: rotate(180deg); }
+
+.ticket-perforation {
+  border-top: 2px dashed rgba(107, 114, 128, 0.35);
+}
+
+/* Wax-seal stamp */
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #e0413f, var(--christmas-red) 60%, #8f1329 100%);
+  box-shadow: 0 3px 8px rgba(196, 30, 58, 0.4), inset 0 -3px 6px rgba(0,0,0,0.25);
+}
+
+/* Card glass effect */
+.glass-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+.dark .glass-card {
+  background: rgba(11, 31, 23, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+/* Candy cane accent divider */
+.candy-divider {
+  height: 6px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--christmas-red) 0 8px,
+    var(--snow-white) 8px 16px
+  );
+}
+
+/* Progress bar track for the multi-step calculator */
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(107, 114, 128, 0.2);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald-green), var(--gold));
+  transition: width 0.4s ease;
+}
+
+/* Tooltip */
+.has-tooltip {
+  position: relative;
+}
+.tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  z-index: 40;
+}
+.has-tooltip:hover .tooltip-bubble,
+.has-tooltip:focus-within .tooltip-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Number counters use tabular figures so digits don't jitter */
+.tabular-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accordion chevron rotation */
+.accordion-trigger[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-chevron {
+  transition: transform 0.25s ease;
+}
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Print styles: results only, no navbar/hero/decorations */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
